@@ -1,15 +1,39 @@
 {% load static %}
 <nav class="sidenav">
-    <h3 class="sidenav-title">Категории</h3>
+    <div class="sidenav-header">
+        <h3 class="sidenav-title">Каталог товаров</h3>
+    </div>
 
     <ul class="sidenav-list">
-        {% for c in category_menu %}
         <li class="sidenav-item">
-            <a href="{{ c.url }}" class="sidenav-link">
-                <img src="{{ c.icon }}" alt="{{ c.name }}" class="sidenav-icon">
-                <span class="sidenav-name">{{ c.name }}</span>
+            <a href="{% url 'shop:catalog' %}?cat=smartphones" class="sidenav-link">
+                <i class="bi bi-phone"></i>
+                <span class="sidenav-name">Смартфоны</span>
             </a>
         </li>
-        {% endfor %}
+        <li class="sidenav-item">
+            <a href="{% url 'shop:catalog' %}?cat=laptops" class="sidenav-link">
+                <i class="bi bi-laptop"></i>
+                <span class="sidenav-name">Ноутбуки</span>
+            </a>
+        </li>
+        <li class="sidenav-item">
+            <a href="{% url 'shop:catalog' %}?cat=audio" class="sidenav-link">
+                <i class="bi bi-headphones"></i>
+                <span class="sidenav-name">Аудиотехника</span>
+            </a>
+        </li>
+        <li class="sidenav-item">
+            <a href="{% url 'shop:catalog' %}?cat=accessories" class="sidenav-link">
+                <i class="bi bi-mouse"></i>
+                <span class="sidenav-name">Аксессуары</span>
+            </a>
+        </li>
+        <li class="sidenav-item">
+            <a href="{% url 'shop:catalog' %}?cat=tablets" class="sidenav-link">
+                <i class="bi bi-tablet"></i>
+                <span class="sidenav-name">Планшеты</span>
+            </a>
+        </li>
     </ul>
 </nav>

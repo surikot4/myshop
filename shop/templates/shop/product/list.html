@@ -1,12 +1,13 @@
 {% extends "shop/base.html" %}
+{% load static %}
 
 {% block title %}
     {% if category %}
-        {{ category.name }}
+        {{ category.name }} — купить в MyShop
     {% elif query %}
         Поиск: {{ query }}
     {% else %}
-        Магазин техники
+        MyShop — интернет-магазин техники и электроники
     {% endif %}
 {% endblock %}
 
@@ -16,57 +17,114 @@
 {% if not category and not query %}
 <section class="hero">
     <div class="hero-content">
-        <h1>Техника для дома, работы и игр</h1>
-        <p>Смартфоны, ноутбуки, компьютеры</p>
+        <h1>Техника, которая<br>меняет ваш мир</h1>
+        <p>Смартфоны, ноутбуки, компьютеры и аксессуары — только проверенные бренды</p>
         <a href="{% url 'shop:catalog' %}" class="hero-btn">
-            Перейти в каталог
+            В каталог <i class="bi bi-arrow-right"></i>
         </a>
     </div>
 </section>
 {% endif %}
 
+<!-- Категории плитками (только на главной) -->
+{% if not category and not query %}
+<section class="categories-section">
+    <h2 class="section-title">Категории товаров</h2>
+    <div class="category-tiles">
+        <div class="category-tile" data-cat="smartphones">
+            <span>Смартфоны</span>
+        </div>
+        <div class="category-tile" data-cat="laptops">
+            <span>Ноутбуки</span>
+        </div>
+        <div class="category-tile" data-cat="audio">
+            <span>Аудиотехника</span>
+        </div>
+        <div class="category-tile" data-cat="accessories">
+            <span>Аксессуары</span>
+        </div>
+    </div>
+</section>
+{% endif %}
 
-<!-- ===== ПРОДУКТЫ ===== -->
+<!-- Товары -->
 <section class="product-section">
-
     <h2 class="section-title">
         {% if category %}
             {{ category.name }}
         {% elif query %}
-            Результаты поиска
+            Результаты поиска «{{ query }}»
         {% else %}
-            Популярное
+            🔥 Хиты продаж
         {% endif %}
     </h2>
 
     <div class="product-grid">
-
         {% if products %}
             {% for product in products %}
                 <div class="product-card">
-
-                    <a href="{% url 'shop:product_detail' product.id product.slug %}">
-                        <div class="product-image-placeholder">
-                            {{ product.name|truncatechars:20 }}
-                        </div>
-                        <h3>{{ product.name }}</h3>
+                    <a href="{% url 'shop:product_detail' product.id product.slug %}" style="text-decoration: none;">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                        {% else %}
+                            <div class="product-image-placeholder">
+                                📦 {{ product.name|truncatechars:20 }}
+                            </div>
+                        {% endif %}
+                        <h3>{{ product.name|truncatechars:40 }}</h3>
                     </a>
-
                     <div class="product-bottom">
                         <span class="price">{{ product.price }} ₽</span>
                         <a href="{% url 'shop:product_detail' product.id product.slug %}" class="buy-btn">
-                            Подробнее
+                            Купить
                         </a>
                     </div>
-
                 </div>
             {% endfor %}
         {% else %}
-            <p class="no-products">Товары не найдены.</p>
+            <div class="cart-empty" style="grid-column: 1/-1;">
+                <p>Товары не найдены</p>
+                <a href="{% url 'shop:product_list' %}" class="btn-back">Вернуться на главную</a>
+            </div>
         {% endif %}
-
     </div>
-
 </section>
+
+<!-- Преимущества (только на главной) -->
+{% if not category and not query %}
+<section class="advantages">
+    <div class="advantage-item">
+        <div class="advantage-icon">🚚</div>
+        <h4>Быстрая доставка</h4>
+        <p>По всей Беларуси за 1-3 дня</p>
+    </div>
+    <div class="advantage-item">
+        <div class="advantage-icon">🛡️</div>
+        <h4>Гарантия 12 месяцев</h4>
+        <p>Официальная гарантия на все товары</p>
+    </div>
+    <div class="advantage-item">
+        <div class="advantage-icon">💳</div>
+        <h4>Удобная оплата</h4>
+        <p>Картой, наличными, рассрочка</p>
+    </div>
+    <div class="advantage-item">
+        <div class="advantage-icon">🔄</div>
+        <h4>Легкий возврат</h4>
+        <p>14 дней на возврат товара</p>
+    </div>
+</section>
+
+<!-- Подписка на новости -->
+<section class="newsletter">
+    <h3>Будьте в курсе новинок</h3>
+    <p>Подпишитесь и получите скидку 5% на первый заказ</p>
+    <form class="newsletter-form" method="post" action="#">
+        {% csrf_token %}
+        <input type="email" placeholder="Ваш e-mail" required>
+        <button type="submit">Подписаться</button>
+    </form>
+</section>
+{% endif %}
 
 {% endblock %}
